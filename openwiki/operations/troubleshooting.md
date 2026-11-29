@@ -155,7 +155,7 @@ gh workflow run build_cloudflare-modules.yaml --ref main -f force=true
 
 **Symptom**: In the build summary, an addon shows version `unknown`:
 ```
-- github.com/some/owner/repo: `unknown` ([repo](https://github.com/some/owner/repo))
+- github.com/<owner>/<repo>: `unknown` ([repo](<repo URL>))
 ```
 
 **Cause**: The `fetch_addon_version` function in the `decide` step tries multiple strategies:
@@ -190,7 +190,7 @@ curl -H "Authorization: Bearer <GITHUB_TOKEN>" \
 
 **Behavior**: This is expected and handled correctly:
 - The version label stores the short SHA
-- The release URL points to the commit page (`https://github.com/owner/repo/commit/a1b2c3d`)
+- The release URL points to the commit page (a `/commit/<short-sha>` URL on the addon repo)
 - Change detection still works: if the commit SHA changes, a rebuild triggers
 
 **No action needed** — this is the designed fallback behavior.
