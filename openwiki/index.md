@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [caddy-modules Wiki Quickstart](quickstart.md) - Entry point for the caddy-modules OpenWiki documentation. Covers custom Caddy Docker images with Cloudflare modules, automated build pipeline, and publishing workflow.
+- [caddy-modules Wiki Quickstart](quickstart.md) - Entry point for the caddy-modules OpenWiki documentation covering custom Caddy Docker images with Cloudflare modules, automated build pipeline, publishing workflow, and documentation routing by change intent.
 
 # Directories
 

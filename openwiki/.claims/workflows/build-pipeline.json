@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ca4bfbe2a6a0ccd4f1419dd7abf6e4608f07cf25baf2569974ff3b92d511664b",
+  "pageVersion": "sha256:15cd1c475b6262936f33990cfaeb4a7722f87da1598d05f407e0d675ead37011",
   "claims": [
     {
       "id": "claim_0da7f05b588d45acb538c16e3a6d1fd9",
@@ -121,10 +121,54 @@
           "version": "repo-lines-v1:sha256:cd60638dd6cbfbccb6d74b6eb075e154f08afa65d70b5186837abe497a00e65b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YzMWU0N2M4NjkyYTljMzQzYmMyMTc4MTNmYWEyNTA4MmI1Y2Q3MzRlODMwNDdhNzljYWQwMTE5NWNhMDI2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YzMWU0N2M4NjkyYTljMzQzYmMyMTc4MTNmYWEyNTA4MmI1Y2Q3MzRlODMwNDdhNzljYWQwMTE5NWNhMDI2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDMzNjJjMTlmYWVkZDcwNDMxNWY1ODg4MzBlNGE1ZDA4MTllNjlkODkyMDc2MDJkYzY1N2FjZWFkNDNhNTIxYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWJkZDM2NjQxMjRmMWFiNTIwZDdiZTgwN2UxNTk1NTk0ODQ4OWY4NDcyYmY0NDhhZTMzYTRjMGY5MWEzOWMwYyJ9"
         }
       ]
+    },
+    {
+      "id": "claim_20e5e42fefe64b85b88c7ef860d55138",
+      "statement": "GHCR login using docker/login-action@v4 is skipped for pull requests from forks; it only runs for same-repo PRs (github.event.pull_request.head.repo.full_name == github.repository) or non-PR events, preventing credential exposure to untrusted fork code.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build_cloudflare-modules.yaml#L85-L90",
+          "version": "repo-lines-v1:sha256:84f4442fd0eb63dc753fcc2a2649eeb6e44bf4af07b827c896937beb4a9a2d22:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5ZDA3MjMyMWZkNGFlYWY2Yjg3ZGZmZTI2ZWE0YTBjZWEwNTg3NzkyODZlNGE5YjUwZWNhMjliMzRjY2IzNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTEyOTg3ODI1NzcyNWIzNDQ4YTQxZWEzYWMwN2QxZGY3MDM1MTFlZGQ5NzcyMTQ2NjMwZjA0M2JlYmZjNTNlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGJlMjA5NzBhNWViMzgzNzc2YjJhYTgzNjk4MWNhYWQwNjJjYTA3OGUxZWQ2NThhNWJjODRkZTg2MjFjMTU5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQxNWY2MTM1MmVmYmFhY2VmMTY1ZTMwZWYwMzZhNDRlODk4MjBiNjE0M2YyMjdmOGI0ZjllMjY5YTg4ZGQyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_501d5184fa9d4b46897835b35391f8c1",
+      "statement": "The imjasonh/setup-crane@v0.7 step installs the crane CLI used later by the decide step (digest/config) and the Docker Hub mirror step (registry-to-registry copy).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build_cloudflare-modules.yaml#L92-L93",
+          "version": "repo-lines-v1:sha256:b685bcf01878b985a69b3c8702359b62d523bfd55936f75569540fc1e468e347:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJkNDhlMmNjOWU2NjNmNzQxOTI1MjE3MDNhOWVjMDVlNjUyZjFiZTZlNjhmNmVkMzM4OTU0OTMxZDc4NGQyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODRkODg5MTlmYzgyNzhkMWU4NDNmNzk5NWIwMWMxYTQ5NDNmOTdlNTNkNzgxOTIyOTVhMzhhZGI2NzY1ZmU4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU0MDk4ZGNmMjg1MzliOTEyMGJkYjA0MDdlODc4ODEzNjQ3MGNlZmI4Mzg2ZTAzOWFiMzkwZWRhMWJhOTgyYiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2497441eb7845f7a3912266a198ab03",
+      "statement": "The registries step reads DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets and outputs dockerhub_enabled=true/false plus dockerhub_image=<username>/caddy-cloudflare-modules; the Docker Hub mirror step is gated on dockerhub_enabled == 'true'.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build_cloudflare-modules.yaml#L100-L111",
+          "version": "repo-lines-v1:sha256:2d73dd312e59962f65b126459e8b9b08c30e0b9d2e60e903f0ce0fa06884af88:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YWQ1NTg1ZThlY2JiYTA0YjRkM2EzMTQ3MmYwOTlhMmUwZTY1YmM0ZTE2YWI2N2E1ZjM3OTg1OWEyNjUzMDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzOWFhYmM5MmNjYmNlNjM5YzdhZjRlYzdkMTM3NWE5YWY4NGJkMjFhYzViZDY0NmY2YTM0NzM3OWNmODZkYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2MzMxMWE4ODMxYzEzYWZjN2VjZDJkMmZmMmJlNmYxYTZiZjhjMzRiMGZhOGI1MjVkMGYyMzE4MmNlN2RkZmYifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/build_cloudflare-modules.yaml#L630-L635",
+          "version": "repo-lines-v1:sha256:ad736062b2155f62d5a4eba155d2db4808383e6a2baf2e1a170ab79d411d1898:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBlN2VkNjY1OWI3MWVhNjhiODY5ODg1MDliODBlNDA2NTI2NTAyZDJmOGJlMGVjYjgzOWJiYTZjM2JiZmI4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U4NzM5NDdjNDYzMzY3MmUwZjFjN2Q3YjUwYWRhNjZmMWFmNDVhYjY5ZDdiYjg2ZTI3MGY2YmYyNzRiNTk0YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE1MTdjOGQ1MmRmYzllMzRmZjAxODI4Y2M4M2UxMTg4Mjk3YTYyZTRhNWM4YWIwY2VhMmY2MWJhYWYwN2EyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ0ZTNjYmM0MzE4OGU1YjdiYzRjZmQwZWNiOWIzOWYwOTc5OWE4OWNmNDU1Yjk2MDU4ZDc0YWExODIwOWFmZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc413e5be7544cb08a62ade9e0123028",
+      "statement": "Build cache behavior differs by event: cache-from: type=gha always, but cache-to: type=gha,mode=max is set only for non-push/non-schedule events (PRs get empty cache-to, so validation builds do not write to the GitHub Actions cache).",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/build_cloudflare-modules.yaml#L626-L627",
+          "version": "repo-lines-v1:sha256:64052ceee8836bbfbe337eb345116b43576dff9f48f35791558e578e07aa1b1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOThjNzlhYjY1YTZlYjIxYTRmZmQ5MGUyZGE1YzcxYzM0MDVmNTJmMjFmYWE4YzQyYThiYmZjZTEwNDRlNmFiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGIzMmI5ODcyNjNkZjIxNjNlNzI2ZDQ4YjkyZjZmOTY1MTQ4Y2I2YjZkMjgzMTc5MTUxNGM5MzlmODM3YTE0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDUzNWJmNTJjY2ViMWQ3Y2QyZDY4YjQxYjlmNjlmNWNmNDZjOWE2NzczNjQzZTIwYzQ5MGQwZTk2ODljOWJkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI3Y2I5ZWExZjg4OTM2OTk2ZTE4NjAyZWNiNzY5NmQzOTZjM2Y4YTE5NzAzZWNkMDNlOTUwYzQ2YjI5N2VhYyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-26T14:51:28.771Z"
+    "at": "2026-12-10T20:40:57.845Z"
   }
 }

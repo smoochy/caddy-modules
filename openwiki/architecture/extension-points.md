@@ -5,7 +5,7 @@ description: Documents how to extend the system by adding new modules to the Clo
 tags: [architecture, extension, docker, workflow, caddy, xcaddy]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-26T14:51:28.771Z
+    at: 2026-12-10T20:40:57.845Z
 sources:
   - id: openwiki-source-3cea697c8dad20efcc356a29
     resource: repo://.github/workflows/build_cloudflare-modules.yaml
@@ -13,7 +13,7 @@ sources:
     resource: repo://Dockerfile-cloudflare
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-26T14:51:28.771Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T20:40:57.845Z" }
 ---
 
 # Extension Points
@@ -67,7 +67,7 @@ No workflow changes are required.
 - Commented lines (starting with `#`) are ignored by both the build and the workflow parser.
 - Version is **not pinned** in the Dockerfile; `xcaddy` resolves the latest compatible version at build time. The workflow records the exact version used via OCI labels.
 
-> **Reference**: [README → Adding More Addons](https://github.com/smoochy/caddy-modules/blob/main/README.md#adding-more-addons)
+> **Reference**: [README → Adding More Addons](../../README.md#adding-more-addons)
 
 ---
 
@@ -95,13 +95,13 @@ Each image variant is self-contained and consists of **exactly two files**:
 
 3. **Update the new workflow** (required changes):
    - **Image name**: Replace all occurrences of `caddy-cloudflare-modules` with your new image name (e.g., `caddy-<name>`). This appears in:
-     - `env:` variables (e.g., `IMAGE_NAME`)
-     - GHCR repository path (`ghcr.io/smoochy/caddy-<name>`)
-     - Docker Hub repository path (`smoochy84/caddy-<name>`)
-     - Tag generation (`caddy-<tag>`, `caddy-v<tag>`)
+     - GHCR repository path (`ghcr.io/smoochy/caddy-<name>`) — hardcoded in the `decide` step, `docker/metadata-action` images input, `crane copy` mirror step, and build summary
+     - Docker Hub repository path (`smoochy84/caddy-<name>`) — set via the `dockerhub_image` output in the `registries` step
    - **Dockerfile reference**: Change the `file:` input in the `docker/build-push-action` step from `Dockerfile-cloudflare` to `Dockerfile-<name>`.
    - **Path filters** in `on.push.paths` and `on.pull_request.paths`: Update to reference the new Dockerfile (e.g., `Dockerfile-<name>`).
-   - **Workflow file path** in the `local_changes` step's `WORKFLOW_PATH` env var and the grep comparison.
+   - **Workflow file path** in the `local_changes` step's `WORKFLOW_PATH` env var.
+
+   > Note: The workflow does not use an `IMAGE_NAME` environment variable; the image name is hardcoded as `ghcr.io/smoochy/caddy-cloudflare-modules` in several step bodies and must be replaced textually in each location.
 
 4. **Add the new image to the README table** under "Available Images" so users can discover it.
 
@@ -120,7 +120,7 @@ The copied workflow brings all existing behavior:
 - Scheduled daily check at 03:00 UTC
 - Manual `workflow_dispatch` with optional `force=true`
 
-> **Reference**: [README → Adding a New Image Variant](https://github.com/smoochy/caddy-modules/blob/main/README.md#adding-a-new-image-variant)
+> **Reference**: [README → Adding a New Image Variant](../../README.md#adding-a-new-image-variant)
 
 ---
 
@@ -175,9 +175,9 @@ A push that changes **only the workflow file** does **not** force a publish (it 
 
 ### 5. Multi-Architecture Build
 
-**Invariant**: All variants build for `linux/amd64`, `linux/arm64`, and `linux/arm/v7` via Docker Buildx.
+**Invariant**: All variants build for `linux/amd64`, `linux/arm64`, and `linux/arm/v7` via Docker Buildx on publishing runs. Pull request validation builds only `linux/amd64`.
 
-- **Evidence**: `platforms: linux/amd64,linux/arm64,linux/arm/v7` in `docker/build-push-action`.
+- **Evidence**: `platforms: ${{ github.event_name == 'pull_request' && 'linux/amd64' || 'linux/amd64,linux/arm64,linux/arm/v7' }}` in `docker/build-push-action`.
 - **Implication**: New variants inherit this automatically. Do not restrict platforms unless the addon has architecture-specific constraints (document if so).
 
 ### 6. No Secrets in Images

@@ -14,10 +14,10 @@ openwiki:
 sources:
   - id: openwiki-source-7b7ef50f143c881aaee3355b
     resource: repo://.github/workflows/sync_dockerhub_description.yaml
-generated: { by: "openwiki/0.7.2", at: "2026-10-15T09:41:41.791Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T20:40:57.845Z" }
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-26T14:51:28.771Z
+    at: 2026-12-10T20:40:57.845Z
 ---
 
 # Docker Hub Description Sync
@@ -36,9 +36,14 @@ Automatically updates the **Docker Hub repository description** (the long descri
 | **Push to main** | Files changed: `README.md`, `README.dockerhub.md`, workflow file |
 | **Manual** | `workflow_dispatch` |
 
+The workflow declares `permissions: contents: read` — it only needs read access to check out the repository; no repository write permissions are required.
+
 ## Workflow Steps
 
-### 1. Check Docker Hub Secrets (`dockerhub` step)
+### 1. Checkout
+Uses `actions/checkout@v7` to fetch the repository contents so `README.dockerhub.md` is available to the description action.
+
+### 2. Check Docker Hub Secrets (`dockerhub` step)
 ```bash
 if [ -n "${DOCKERHUB_USERNAME:-}" ] && [ -n "${DOCKERHUB_TOKEN:-}" ]; then
   echo "enabled=true"
@@ -47,8 +52,10 @@ else
 fi
 ```
 
-### 2. Update Docker Hub Description (Conditional)
+### 3. Update Docker Hub Description (Conditional)
+Runs only when both secrets are present (`if: steps.dockerhub.outputs.enabled == 'true'`).
 Uses `peter-evans/dockerhub-description@v5`:
+
 ```yaml
 uses: peter-evans/dockerhub-description@v5
 with:
@@ -60,8 +67,8 @@ with:
   enable-url-completion: true
 ```
 
-### 3. Write Summary
-Outputs success/skip status to job summary.
+### 4. Write Summary
+Runs with `if: always()`. Outputs a success message when the sync completed, or a skip message instructing the operator to set `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets when they are missing.
 
 ## Required Secrets
 
@@ -70,7 +77,7 @@ Outputs success/skip status to job summary.
 | `DOCKERHUB_USERNAME` | Docker Hub username (e.g., `smoochy84`) |
 | `DOCKERHUB_TOKEN` | Docker Hub access token (not password) |
 
-**Both must be configured** for the sync to run. If missing, workflow completes successfully but skips the update.
+**Both must be configured** for the sync to run. If either is missing, the workflow completes successfully but skips the description update step.
 
 ## Source File: `README.dockerhub.md`
 
@@ -100,7 +107,3 @@ gh workflow run sync_dockerhub_description.yaml --ref main
 After sync, check Docker Hub repository page:
 - https://hub.docker.com/r/smoochy84/caddy-cloudflare-modules
 - Description should match `README.dockerhub.md` content
-
-## Claim
-
-The sync_dockerhub_description workflow requires both DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets to update the Docker Hub description. Without either secret, the workflow completes successfully but skips the description update step.

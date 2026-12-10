@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-11-26T15:35:28.727Z",
+  "updatedAt": "2026-12-10T21:12:28.488Z",
   "command": "update",
-  "gitHead": "854292d1efb093ff88818068a22a8d0f22aead4b",
-  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "gitHead": "b778caa5b02effdd63fcf0af6c23da939ca3e5c1",
+  "model": "nvidia/nemotron-3.5-super-vl:free",
   "status": "complete",
   "language": "en"
 }

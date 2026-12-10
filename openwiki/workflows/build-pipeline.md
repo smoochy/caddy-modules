@@ -13,11 +13,11 @@ openwiki:
   validation_commands: [gh workflow run build_cloudflare-modules.yaml --ref main]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-26T14:51:28.771Z
+    at: 2026-12-10T20:40:57.845Z
 sources:
   - id: openwiki-source-3cea697c8dad20efcc356a29
     resource: repo://.github/workflows/build_cloudflare-modules.yaml
-generated: { by: "openwiki/0.9.0", at: "2026-11-26T14:51:28.771Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T20:40:57.845Z" }
 ---
 
 # Build Pipeline Workflow
@@ -74,12 +74,17 @@ These outputs feed directly into the **forced build** logic in the `decide` step
 
 ---
 
-### Step 2: Setup (QEMU, Buildx, GHCR Login)
+### Step 2: Setup (QEMU, Buildx, GHCR Login, Crane, Registry Targets)
 
 Standard Docker Buildx multi-arch setup:
-- `docker/setup-qemu-action@v4` — QEMU for cross-platform emulation
-- `docker/setup-buildx-action@v4` — Buildx builder instance
-- `docker/login-action@v4` — GHCR login using `GITHUB_TOKEN` (no secrets required; built-in token has `packages:write` via workflow permissions)
+
+| Step | Action | Purpose |
+|------|--------|---------|
+| Set up QEMU | `docker/setup-qemu-action@v4` | QEMU for cross-platform emulation |
+| Set up Buildx | `docker/setup-buildx-action@v4` | Buildx builder instance |
+| Login to GHCR | `docker/login-action@v4` | GHCR login using `GITHUB_TOKEN` (no secrets required; built-in token has `packages:write` via workflow permissions). Skipped for PRs from forks; only runs for same-repo PRs (`github.event.pull_request.head.repo.full_name == github.repository`) or non-PR events. |
+| Setup crane | `imjasonh/setup-crane@v0.7` | Provides the `crane` CLI used later for digest/config/copy operations |
+| Determine optional registry targets | `id: registries` | Reads `DOCKERHUB_USERNAME`/`DOCKERHUB_TOKEN` secrets; outputs `dockerhub_enabled=true/false` and `dockerhub_image=<username>/caddy-cloudflare-modules`. Gates the Docker Hub mirror step. |
 
 ---
 
@@ -248,6 +253,8 @@ Runs **only if `do_build == 'true'`**. Multi-arch build with full label injectio
 - `org.opencontainers.image.addon.N.name=<addon_path>`
 - `org.opencontainers.image.addon.N.version=<addon_version>` (for each N)
 - Standard OCI labels (title, description, url, documentation, licenses, source)
+
+**Cache behavior**: `cache-from: type=gha` always; `cache-to: type=gha,mode=max` only on non-PR events (empty for PRs, so no cache write during validation builds).
 
 ---
 

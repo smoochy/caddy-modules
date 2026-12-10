@@ -13,7 +13,7 @@ openwiki:
   validation_commands: [gh workflow run openwiki-update.yaml --ref main]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-26T14:51:28.771Z
+    at: 2026-12-10T20:40:57.845Z
 sources:
   - id: openwiki-source-e082dc1d961398caa2e27f47
     resource: repo://.github/workflows/openwiki-update.yaml
