@@ -4,6 +4,22 @@ title: "Verification Strategy"
 openwiki_generated: true
 verified:
   - by: openwiki/0.9.0
+    at: 2026-12-10T20:40:57.845Z
+sources:
+  - id: openwiki-source-3cea697c8dad20efcc356a29
+    resource: repo://.github/workflows/build_cloudflare-modules.yaml
+  - id: openwiki-source-3c8e8b4445cd30ad2a898a7e
+    resource: repo://.github/workflows/lint_workflows.yaml
+  - id: openwiki-source-c9b161b431b44a83e627c9b7
+    resource: repo://docs/assembly-line/2026-08-24-workflow-verification/plan.md
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T20:40:57.845Z" }
+---
+
+openwiki_generated: true
+verified:
+  - by: openwiki/0.9.0
     at: 2026-11-26T14:51:28.771Z
 sources:
   - id: openwiki-source-3cea697c8dad20efcc356a29
@@ -130,5 +146,4 @@ These runs are the only verification of the real publish path.
 
 ## Reference
 
-<!-- openwiki: broken internal link [../README.md#workflow-verification] file "../README.md" does not exist. Fix the href or restore the target, then delete this comment. -->
-This strategy is also summarized in the **Workflow Verification** section of the [README.md](../README.md#workflow-verification), which serves as the contributor-facing reference. The [Security Considerations](../operations/security.md#verification-gaps) page documents the same gaps from a supply-chain perspective.
+This strategy is also summarized in the **Workflow Verification** section of the [README.md](../../README.md#workflow-verification), which serves as the contributor-facing reference. The [Security Considerations](../operations/security.md#verification-gaps) page documents the same gaps from a supply-chain perspective.

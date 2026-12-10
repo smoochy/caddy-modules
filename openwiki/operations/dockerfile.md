@@ -13,7 +13,7 @@ openwiki:
   validation_commands: [docker build -f Dockerfile-cloudflare .]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-26T14:51:28.771Z
+    at: 2026-12-10T20:40:57.845Z
 sources:
   - id: openwiki-source-715dace563ef484b6e8bd1e2
     resource: repo://.dockerignore

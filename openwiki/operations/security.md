@@ -5,7 +5,7 @@ description: Documents supply chain trust, secrets management, registry permissi
 tags: [security, supply-chain, secrets, registry, verification]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-26T14:51:28.771Z
+    at: 2026-12-10T20:40:57.845Z
 sources:
   - id: openwiki-source-3cea697c8dad20efcc356a29
     resource: repo://.github/workflows/build_cloudflare-modules.yaml
@@ -17,7 +17,7 @@ sources:
     resource: repo://docs/assembly-line/2026-08-24-workflow-verification/plan.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-26T14:51:28.771Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T20:40:57.845Z" }
 ---
 
 # Security Considerations
@@ -35,7 +35,7 @@ The Dockerfile uses two official Caddy base images from Docker Hub:
 | Builder | `caddy:builder` | Provides `xcaddy` and the Go toolchain to compile Caddy with additional modules |
 | Runtime | `caddy:latest` | Minimal runtime base; the custom-built `caddy` binary is copied into it |
 
-Both images are published by the Caddy project (`caddyserver/caddy` on Docker Hub). The workflow resolves `caddy:latest` to a concrete digest at build time and records that digest in the output image labels (`org.opencontainers.image.base.digest`). A rebuild is triggered automatically when the digest changes.
+Both images are published by the Caddy project (`caddyserver/caddy` on Docker Hub). The workflow resolves `caddy:latest` to a concrete digest at build time via `crane digest` and records that digest in the output image label `org.opencontainers.image.base.digest`. A rebuild is triggered automatically when the digest changes.
 
 **Trust assumption**: The official Caddy images are assumed to be unmodified upstream artifacts. No additional verification (cosign, SBOM, reproducibility build) is performed in this pipeline.
 
@@ -61,14 +61,14 @@ All Caddy modules are fetched from public GitHub repositories at build time via 
 - **Scope**: Automatically provided by GitHub Actions for each workflow run.
 - **Used for**:
   - Authenticating `docker/login-action` to push images to **GHCR** (`ghcr.io/smoochy/caddy-cloudflare-modules`).
-  - Authenticating GitHub API calls in the `decide` step to fetch release metadata for Caddy and all addons.
+  - Authenticated GitHub API calls in the `decide` step to fetch release metadata for Caddy and all addons (passed as `GITHUB_TOKEN` env var to the `decide` step).
 - **Permissions**: The workflow declares `permissions: { contents: read, packages: write }`, granting read access to the repository and write access to the package registry.
 
 ### `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN` (Optional Repository Secrets)
 
 - **Scope**: Configured as repository secrets in the GitHub UI. Both must be present for Docker Hub publishing to be enabled.
 - **Used for**: Authenticating `docker/login-action` to mirror the built image to **Docker Hub** (`smoochy84/caddy-cloudflare-modules`).
-- **Behavior**: If either secret is missing, the mirror step is skipped silently and the job summary records "Skipped: set `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets to enable Docker Hub publishing."
+- **Behavior**: If either secret is missing, the `registries` step outputs `dockerhub_enabled=false` and the mirror step is skipped. The job summary records "Skipped: set `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets to enable Docker Hub publishing."
 - **Risk**: These secrets grant push access to the Docker Hub repository. Rotate them if the maintainer team changes.
 
 ### `OPENROUTER_API_KEY` (OpenWiki Workflow Only)

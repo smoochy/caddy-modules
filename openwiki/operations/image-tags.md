@@ -13,13 +13,13 @@ openwiki:
   validation_commands: [crane config ghcr.io/smoochy/caddy-cloudflare-modules:latest | jq '.config.Labels']
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-26T14:51:28.771Z
+    at: 2026-12-10T20:40:57.845Z
 sources:
   - id: openwiki-source-3cea697c8dad20efcc356a29
     resource: repo://.github/workflows/build_cloudflare-modules.yaml
   - id: openwiki-source-42ef8192a0f869c58499e372
     resource: repo://Dockerfile-cloudflare
-generated: { by: "openwiki/0.9.0", at: "2026-11-26T14:51:28.771Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-10T20:40:57.845Z" }
 ---
 
 # Image Tags & Publishing
@@ -55,8 +55,7 @@ tags: |
   type=raw,value=caddy-v${{ steps.decide.outputs.caddy_tag }},enable=${{ steps.decide.outputs.caddy_tag != 'latest' }}
 ```
 
-<!-- openwiki: broken internal link [../workflows/build-pipeline.md#decide-step] heading anchor "decide-step" does not exist in "../workflows/build-pipeline.md". Fix the href or restore the target, then delete this comment. -->
-The `caddy_tag` comes from the `decide` step which extracts the version from the Caddy base image labels (see [Build Pipeline](../workflows/build-pipeline.md#decide-step)).
+The `caddy_tag` comes from the `decide` step which extracts the version from the Caddy base image labels (see [Build Pipeline Workflow](../workflows/build-pipeline.md)).
 
 ## OCI Image Labels (Traceability)
 
@@ -94,21 +93,20 @@ Kept for compatibility with existing tooling that may read this specific label. 
 
 ### Standard Labels
 
-| Label | Value |
-|-------|-------|
-| `org.opencontainers.image.title` | "Caddy with additional modules" |
-| `org.opencontainers.image.description` | "Caddy web server image with several additional modules baked in" |
-| `org.opencontainers.image.url` | `https://caddyserver.com` |
-| `org.opencontainers.image.documentation` | `https://caddyserver.com/docs` |
-| `org.opencontainers.image.licenses` | `MIT` |
-| `org.opencontainers.image.source` | `https://github.com/smoochy/caddy-modules` |
+| Label | Dockerfile Value | Build-Time Override |
+|-------|------------------|---------------------|
+| `org.opencontainers.image.title` | "Caddy with additional modules" | None |
+| `org.opencontainers.image.description` | "Caddy web server image with several additional modules baked in" | "Caddy with Cloudflare modules (auto rebuild on upstream updates)" — overridden by workflow at build time |
+| `org.opencontainers.image.url` | `https://caddyserver.com` | None |
+| `org.opencontainers.image.documentation` | `https://caddyserver.com/docs` | None |
+| `org.opencontainers.image.licenses` | `MIT` | None |
+| `org.opencontainers.image.source` | `https://github.com/smoochy/caddy-modules` | None |
 
-These are sourced from both the Dockerfile's `LABEL` instructions and the `metadata-action` output.
+These are sourced from both the Dockerfile's `LABEL` instructions and the `metadata-action` output. The `description` label is overridden during `docker/build-push-action` to reflect that the image receives automatic upstream rebuilds.
 
 ## Publishing Flow
 
-<!-- openwiki: mermaid parse failed and this diagram was converted to a text fence so it does not break rendering. Fix the diagram source and restore the mermaid fence. Parser error: Heuristic: an unescaped angle bracket inside a label breaks rendering; rephrase the label. -->
-```text
+```mermaid
 sequenceDiagram
     participant BW as Build Workflow
     participant MA as metadata-action
@@ -118,12 +116,12 @@ sequenceDiagram
     participant CR as crane
     participant DH as Docker Hub
 
-    BW->>MA: Generate tags (latest, caddy-<ver>[, caddy-v<ver>])
+    BW->>MA: Generate tags latest, caddy-<ver>, caddy-v<ver>
     BW->>AL: Generate dynamic addon labels from decide outputs
     BW->>BP: Build multi-arch, push to GHCR with all labels
     BP->>GHCR: Push manifests + layers
     alt Docker Hub enabled (secrets present)
-        BW->>CR: crane copy ghcr.io/...:tag docker.io/...:tag
+        BW->>CR: crane copy ghcr.io tag to docker.io tag
         CR->>DH: Mirror each tag
     end
 ```
